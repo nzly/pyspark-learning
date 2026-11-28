@@ -29,4 +29,15 @@ df = spark.createDataFrame(rows, columns)
 df.printSchema()
 df.show()
 
+filtered_df = (
+    df
+    .filter(F.col("salary") >= 85000)
+    .withColumn("annual_bonus", F.col("salary") * 0.10)
+    .withColumn("total_comp", F.col("salary") + F.col("annual_bonus"))
+    .select("name", "department", "salary", "annual_bonus", "total_comp")
+    .orderBy(F.col("total_comp").desc())
+)
+
+filtered_df.show()
+
 spark.stop()
